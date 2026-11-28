@@ -42,7 +42,7 @@ export default function LoadingScreen() {
           width={1024}
           height={765}
           priority
-          className="h-16 w-auto md:h-20"
+          className="h-24 w-auto md:h-28"
         />
       </div>
     </div>
