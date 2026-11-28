@@ -38,7 +38,7 @@ export default function LoadingScreen() {
         }}
       >
         <Image
-          src="/logo-nuevo.png"
+          src="/Code_Generated_Image.png"
           alt="Logo DontoEqui"
           width={1024}
           height={765}
