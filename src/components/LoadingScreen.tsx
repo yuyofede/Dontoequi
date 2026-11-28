@@ -22,6 +22,7 @@ export default function LoadingScreen() {
   if (phase === 'done') return null;
 
   const visible = phase !== 'fading';
+  const showLogo = phase === 'drawing';
 
   return (
     <div
@@ -32,8 +33,8 @@ export default function LoadingScreen() {
       <div
         className="flex items-center justify-center transition-all duration-1000 ease-in-out"
         style={{
-          opacity: visible ? 1 : 0,
-          transform: visible ? 'scale(1)' : 'scale(0.94)',
+          opacity: showLogo ? 1 : 0,
+          transform: showLogo ? 'scale(1)' : 'scale(0.94)',
         }}
       >
         <Image
