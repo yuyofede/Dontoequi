@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 type Phase = 'loading' | 'drawing' | 'fading' | 'done';
@@ -36,9 +37,12 @@ export default function LoadingScreen() {
           transform: showLogo ? 'scale(1)' : 'scale(0.94)',
         }}
       >
-        <img
-          src="/Code_Generated_Image.svg"
+        <Image
+          src="/Code_Generated_Image.png"
           alt="Logo DontoEqui"
+          width={1024}
+          height={765}
+          priority
           className="h-24 w-auto md:h-28"
         />
       </div>
