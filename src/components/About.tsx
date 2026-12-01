@@ -14,12 +14,12 @@ export default function About() {
             Nosotros
           </span>
           <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-            Especialistas en odontología equina
+            Especialistas en odontología equina en Córdoba
           </h2>
           <p className="mt-4 text-muted">
-            En DontoEqui nos dedicamos exclusivamente a la
-            salud dental de los caballos. Creemos en el diagnóstico temprano y
-            el tratamiento preventivo para evitar complicaciones.
+            En DontoEqui nos dedicamos exclusivamente a la salud dental de los
+            caballos en la Provincia de Córdoba. Creemos en el diagnóstico
+            temprano y el tratamiento preventivo para evitar complicaciones.
           </p>
           <p className="mt-4 text-muted">
             Nuestro compromiso es brindar una atención cercana, transparente y

@@ -12,34 +12,164 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://dontoequi.vercel.app";
+const siteName = "DontoEqui | Odontología Equina";
+const description =
+  "DontoEqui: odontología equina en la Provincia de Córdoba, Argentina. Guadalupe Pérez Fernández, médica veterinaria M.P. 3026. Evaluación, flotado de dientes, extracciones y control preventivo con atención en campo.";
+
 export const metadata: Metadata = {
-  title: "DontoEqui | Odontología equina en Córdoba",
-  description:
-    "DontoEqui en Córdoba. Especialistas en odontología equina: evaluación, flotado, extracciones y prevención para el bienestar de tu caballo.",
-  keywords: [
-    "odontología equina",
-    "veterinaria equina Córdoba",
-    "flotado de dientes caballos",
-    "veterinario de caballos",
-    "DontoEqui",
-  ],
-  openGraph: {
-    title: "DontoEqui | Odontología equina en Córdoba",
-    description:
-      "Odontología equina con atención en campo en la Provincia de Córdoba: evaluación, flotado, extracciones y control preventivo.",
-    locale: "es_AR",
-    type: "website",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Odontología Equina en Córdoba | DontoEqui",
+    template: "%s | DontoEqui",
   },
+  description,
+  applicationName: siteName,
+  category: "Veterinaria",
+  keywords: [
+    "odontología equina Córdoba",
+    "odontología equina Provincia de Córdoba",
+    "veterinaria equina Córdoba",
+    "veterinario de caballos Córdoba",
+    "flotado de dientes caballos",
+    "extracciones dentales equinas",
+    "maloclusiones caballos",
+    "control preventivo equino",
+    "atención en campo caballos",
+    "DontoEqui",
+    "Guadalupe Pérez Fernández veterinaria",
+  ],
+  authors: [{ name: "Guadalupe Pérez Fernández" }],
+  creator: "Guadalupe Pérez Fernández",
+  publisher: "DontoEqui",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: siteUrl,
+    siteName,
+    title: "Odontología Equina en Córdoba | DontoEqui",
+    description,
+    images: [
+      {
+        url: "/og-dontoequi.png",
+        width: 1200,
+        height: 630,
+        alt: "DontoEqui, odontología equina en la Provincia de Córdoba",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Odontología Equina en Córdoba | DontoEqui",
+    description,
+    images: ["/og-dontoequi.png"],
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/logo-dontoequi.svg",
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VeterinaryCare",
+      "@id": `${siteUrl}/#practice`,
+      name: siteName,
+      alternateName: "DontoEqui Odontología Equina",
+      url: siteUrl,
+      description,
+      image: `${siteUrl}/og-dontoequi.png`,
+      logo: `${siteUrl}/logo-dontoequi.svg`,
+      telephone: "+5492622671318",
+      priceRange: "$$",
+      medicalSpecialty: "Odontología equina",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Córdoba",
+        addressCountry: "AR",
+      },
+      areaServed: {
+        "@type": "AdministrativeArea",
+        name: "Provincia de Córdoba, Argentina",
+      },
+      founder: {
+        "@type": "Person",
+        name: "Guadalupe Pérez Fernández",
+        jobTitle: "Médica Veterinaria",
+        identifier: "M.P. 3026",
+      },
+      sameAs: ["https://www.instagram.com/dontoequi"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+5492622671318",
+        contactType: "Consultas y turnos",
+        areaServed: "AR",
+        availableLanguage: "Spanish",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de odontología equina",
+        itemListElement: [
+          "Evaluación odontológica",
+          "Flotado de dientes",
+          "Extracciones",
+          "Maloclusiones",
+          "Control preventivo",
+        ].map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteName,
+      inLanguage: "es-AR",
+      publisher: { "@id": `${siteUrl}/#practice` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: "Odontología Equina en Córdoba | DontoEqui",
+      description,
+      inLanguage: "es-AR",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#practice` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="es"
+      lang="es-AR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </body>
     </html>
   );

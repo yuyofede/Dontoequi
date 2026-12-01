@@ -176,10 +176,10 @@ export default function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
         <div className="text-center lg:text-left">
           <h1 className="hero-rise hero-delay-1 mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-            DontoEqui: Odontología equina de calidad para tus <span className="text-primary">caballos</span>.
+            DontoEqui: Odontología equina en Córdoba para tus <span className="text-primary">caballos</span>.
           </h1>
           <p className="hero-rise hero-delay-2 mt-6 text-lg text-muted max-w-xl">
-            En DontoEqui nos especializamos en odontología equina: diagnóstico, tratamiento y prevención para el bienestar de tu caballo.
+            En DontoEqui nos especializamos en odontología equina en la Provincia de Córdoba: diagnóstico, tratamiento y prevención con atención en campo para el bienestar de tu caballo.
           </p>
           <div className="hero-rise hero-delay-3 mt-8 flex flex-col sm:flex-row gap-4">
             <a href="#contacto" className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-[0.98] cta-sheen">
@@ -208,7 +208,7 @@ export default function Hero() {
         <div className="relative hero-tilt" ref={tiltRef} onPointerMove={handleTiltMove} onPointerLeave={handleTiltLeave}>
           <div className="glow-frame">
             <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-border shadow-lg animate-float">
-              <img src="/hero-odontologia.webp" alt="Atención odontológica equina en DontoEqui" className="h-full w-full object-cover" />
+              <img src="/hero-odontologia.webp" alt="Atención odontológica equina en la Provincia de Córdoba - DontoEqui" className="h-full w-full object-cover" />
             </div>
           </div>
         </div>

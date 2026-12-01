@@ -4,6 +4,7 @@ import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
 import Motion from "@/components/Motion";
 import ScrollProgress from "@/components/ScrollProgress";
 import Footer from "@/components/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
         <Marquee />
         <Services />
         <About />
+        <Faq />
         <Contact />
       </main>
       <Footer />
