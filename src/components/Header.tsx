@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -48,13 +47,12 @@ export default function Header() {
             href="#inicio"
             className="group absolute left-1/2 -translate-x-1/2 flex items-center gap-3 md:static md:left-auto md:translate-x-0"
           >
-            <Image
-              src="/logo-nuevo.png"
+            <img
+              src="/logo-dontoequi.svg"
               alt="Logo DontoEqui"
               width={1024}
               height={765}
-              className="h-11 w-auto rounded-xl object-contain transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-              priority
+              className="h-16 w-auto rounded-xl object-contain transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 md:h-12"
             />
             <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:block">
               DontoEqui
