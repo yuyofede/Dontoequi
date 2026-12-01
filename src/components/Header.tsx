@@ -49,7 +49,7 @@ export default function Header() {
           >
             <img
               src="/logo-dontoequi.svg"
-              alt="Logo DontoEqui"
+              alt="DontoEqui — odontología equina en Córdoba"
               width={1024}
               height={765}
               className="h-16 w-auto rounded-xl object-contain transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 md:h-12"

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://dontoequi.vercel.app";
 const siteName = "DontoEqui | Odontología Equina";
 const description =
-  "DontoEqui: odontología equina en la Provincia de Córdoba, Argentina. Guadalupe Pérez Fernández, médica veterinaria M.P. 3026. Evaluación, flotado de dientes, extracciones y control preventivo con atención en campo.";
+  "Odontología equina en la Provincia de Córdoba: evaluación, flotado de dientes, extracciones y control preventivo con atención en campo. Pedí tu turno.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

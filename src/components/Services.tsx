@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" {...props}>
     <path d="M186.1 52.1C169.3 39.1 148.7 32 127.5 32C74.7 32 32 74.7 32 127.5v6.2c0 15.8 3.7 31.3 10.7 45.5l23.5 47.1c4.5 8.9 7.6 18.4 9.4 28.2l36.7 205.8c2 11.2 11.6 19.4 22.9 19.8s21.4-7.4 24-18.4l28.9-121.3C192.2 323.7 207 312 224 312s31.8 11.7 35.8 28.3l28.9 121.3c2.6 11.1 12.7 18.8 24 18.4s20.9-8.6 22.9-19.8l36.7-205.8c1.8-9.8 4.9-19.3 9.4-28.2l23.5-47.1c7.1-14.1 10.7-29.7 10.7-45.5v-2.1c0-55-44.6-99.6-99.6-99.6c-24.1 0-47.4 8.8-65.6 24.6l-3.2 2.8 19.5 15.2c7 5.4 8.2 15.5 2.8 22.5s-15.5 8.2-22.5 2.8l-24.4-19-37-28.8z" />
@@ -37,11 +39,11 @@ const HorseIcon = (props: React.SVGProps<SVGSVGElement>) => (
 type Service = { icon: React.ReactElement; image: string; title: string; desc: string; delay?: number };
 
 const services: Service[] = [
-  { icon: <ToothIcon />, image: '/evaluacion-odontologica.webp', title: 'Evaluación odontológica', desc: 'Examen completo de la cavidad oral y diagnóstico preciso.' },
-  { icon: <WandIcon />, image: '/foto2.jpg', title: 'Flotado de dientes', desc: 'Corrección de puntas y superficies para una masticación correcta.' },
-  { icon: <ScissorsIcon />, image: '/foto3.jpg', title: 'Extracciones', desc: 'Extracción segura de dientes comprometidos.' },
-  { icon: <ArrowsIcon />, image: '/foto4.jpg', title: 'Maloclusiones', desc: 'Tratamiento de desalineaciones y problemas de mordida.' },
-  { icon: <ShieldHeartIcon />, image: '/foto7.jpg', title: 'Control preventivo', desc: 'Chequeos periódicos para evitar complicaciones futuras.' },
+  { icon: <ToothIcon />, image: '/evaluacion-odontologica-equina.webp', title: 'Evaluación odontológica', desc: 'Examen completo de la cavidad oral y diagnóstico preciso.' },
+  { icon: <WandIcon />, image: '/flotado-de-dientes-caballos.webp', title: 'Flotado de dientes', desc: 'Corrección de puntas y superficies para una masticación correcta.' },
+  { icon: <ScissorsIcon />, image: '/extracciones-dentales-caballos.webp', title: 'Extracciones', desc: 'Extracción segura de dientes comprometidos.' },
+  { icon: <ArrowsIcon />, image: '/maloclusiones-equinas-caballos.webp', title: 'Maloclusiones', desc: 'Tratamiento de desalineaciones y problemas de mordida.' },
+  { icon: <ShieldHeartIcon />, image: '/control-preventivo-equino.webp', title: 'Control preventivo', desc: 'Chequeos periódicos para evitar complicaciones futuras.' },
 ];
 
 function ServiceCard({ icon, image, title, desc, delay = 0 }: Service) {
@@ -49,8 +51,14 @@ function ServiceCard({ icon, image, title, desc, delay = 0 }: Service) {
     <div className="group rounded-[2rem] bg-primary/5 p-2 ring-1 ring-primary/10 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 reveal" style={{ transitionDelay: `${delay}ms` }}>
       <div className="overflow-hidden rounded-[calc(2rem-0.5rem)] bg-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
         {image && (
-          <div className="aspect-[4/3] overflow-hidden">
-            <img src={image} alt={`${title} en caballos - odontología equina en Córdoba`} className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image
+              src={image}
+              alt={`${title} en caballos · odontología equina en Córdoba`}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+            />
           </div>
         )}
         <div className="p-6">

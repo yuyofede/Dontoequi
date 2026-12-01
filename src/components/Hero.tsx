@@ -1,5 +1,6 @@
 'use client';
 
+import NextImage from 'next/image';
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 
 const VERT = `
@@ -207,8 +208,15 @@ export default function Hero() {
         </div>
         <div className="relative hero-tilt" ref={tiltRef} onPointerMove={handleTiltMove} onPointerLeave={handleTiltLeave}>
           <div className="glow-frame">
-            <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-border shadow-lg animate-float">
-              <img src="/hero-odontologia.webp" alt="Atención odontológica equina en la Provincia de Córdoba - DontoEqui" className="h-full w-full object-cover" />
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-border shadow-lg animate-float">
+              <NextImage
+                src="/odontologia-equina-en-cordoba.webp"
+                alt="Odontología equina en Córdoba: atención a caballos en campo - DontoEqui"
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
