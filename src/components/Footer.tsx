@@ -8,13 +8,10 @@ export default function Footer() {
     <footer className="border-t border-border bg-card/60">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="sm:col-span-2">
-          <p className="text-base font-semibold tracking-tight">
-            Guadalupe Pérez Fernández
-          </p>
-          <p className="text-sm text-muted">Médica Veterinaria · M.P. 3026</p>
+          <p className="text-base font-semibold tracking-tight">DontoEqui</p>
+          <p className="text-sm text-muted">Odontología equina · Provincia de Córdoba</p>
           <p className="mt-4 max-w-sm text-sm text-muted">
-            Odontología equina con atención en campo en toda la Provincia de
-            Córdoba.
+            Atención en campo en toda la Provincia de Córdoba.
           </p>
         </div>
 
