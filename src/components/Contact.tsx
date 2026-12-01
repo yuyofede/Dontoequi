@@ -44,7 +44,7 @@ export default function Contact() {
           </h2>
           <p className="mt-4 text-muted">
             Completá el formulario y nos pondremos en contacto para coordinar la
-            atención de tu animal. También podés escribirnos por WhatsApp.
+            atención de tu caballo. También podés escribirnos por WhatsApp.
           </p>
 
           <div className="mt-8 rounded-2xl border border-border bg-card p-6">
@@ -137,44 +137,23 @@ export default function Contact() {
               className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="animal">
-                Tipo de animal
-              </label>
-              <select
-                id="animal"
-                name="animal"
-                required
-                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                <option value="">Seleccionar</option>
-                <option>Caballo</option>
-                <option>Perro</option>
-                <option>Gato</option>
-                <option>Otro</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="service">
-                Servicio
-              </label>
-              <select
-                id="service"
-                name="service"
-                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                <option value="">Seleccionar (opcional)</option>
-                <option>Chequeo general</option>
-                <option>Vacunación</option>
-                <option>Desparasitación</option>
-                <option>Tratamiento dental</option>
-                <option>Urgencia</option>
-                <option>Esterilización</option>
-                <option>Cirugía básica</option>
-                <option>Análisis clínico</option>
-              </select>
-            </div>
+          <div>
+            <label className="block text-sm font-medium mb-1.5" htmlFor="service">
+              Servicio
+            </label>
+            <select
+              id="service"
+              name="service"
+              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">Seleccionar (opcional)</option>
+              <option>Evaluación odontológica</option>
+              <option>Flotado de dientes</option>
+              <option>Extracciones</option>
+              <option>Maloclusiones</option>
+              <option>Control preventivo</option>
+              <option>Otro</option>
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1.5" htmlFor="message">

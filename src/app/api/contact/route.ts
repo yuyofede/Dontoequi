@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, phone, animal, service, message } = body ?? {};
+    const { name, email, phone, service, message } = body ?? {};
 
-    if (!name || !email || !phone || !animal) {
+    if (!name || !email || !phone) {
       return NextResponse.json(
         { error: "Completá los campos obligatorios." },
         { status: 400 }
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
 
     // Aquí se podría integrar un servicio de email (Resend, SendGrid, etc.)
     // usando variables de entorno. Por ahora registramos la consulta.
-    console.log("Nueva consulta:", { name, email, phone, animal, service, message });
+    console.log("Nueva consulta:", { name, email, phone, service, message });
 
     return NextResponse.json({ ok: true });
   } catch {
