@@ -1,5 +1,6 @@
 "use client";
 
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -53,7 +54,9 @@ export default function Contact() {
 
           <div className="mt-6 space-y-4 text-sm">
             <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">💬</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366]">
+                <WhatsAppIcon className="h-5 w-5" />
+              </span>
               <div>
                 <p className="font-semibold">WhatsApp</p>
                 <a
@@ -74,7 +77,9 @@ export default function Contact() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">📷</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
+                <InstagramIcon className="h-5 w-5" />
+              </span>
               <div>
                 <p className="font-semibold">Instagram</p>
                 <a

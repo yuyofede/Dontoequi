@@ -1,3 +1,5 @@
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+
 const whatsapp = "https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno";
 const instagram = "https://www.instagram.com/dontoequi";
 
@@ -26,8 +28,11 @@ export default function Footer() {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
               >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25D366]/10 text-[#25D366]">
+                  <WhatsAppIcon className="h-4 w-4" />
+                </span>
                 WhatsApp: 2622671318
               </a>
             </li>
@@ -45,8 +50,11 @@ export default function Footer() {
                 href={instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
               >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
+                  <InstagramIcon className="h-4 w-4" />
+                </span>
                 Ig DontoEqui
               </a>
             </li>
