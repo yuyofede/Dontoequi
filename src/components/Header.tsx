@@ -16,7 +16,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 px-4 pt-4">
       <div className="mx-auto max-w-7xl">
-        <div className="relative flex items-center justify-between gap-6 rounded-full border border-white/10 bg-white/70 px-4 py-2 shadow-[0_8px_30px_rgba(5,52,87,0.08)] backdrop-blur-xl dark:bg-black/40">
+        <div className="relative flex items-center justify-between gap-6 rounded-full border border-accent/40 bg-white/70 px-4 py-2 shadow-[0_8px_30px_rgba(217,164,65,0.18)] backdrop-blur-xl md:border-white/10 md:shadow-[0_8px_30px_rgba(5,52,87,0.08)] dark:bg-black/40">
           {/* Hamburger (mobile) */}
           <button
             type="button"
@@ -99,12 +99,18 @@ export default function Header() {
           onClick={() => setOpen(false)}
         />
         <nav
-          className={`absolute left-4 right-4 top-24 rounded-3xl bg-card p-6 shadow-xl ring-1 ring-primary/10 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          className={`absolute left-4 right-4 top-24 rounded-3xl bg-card p-6 shadow-xl ring-1 ring-accent/30 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             open
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-6 opacity-0"
           }`}
         >
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-px w-6 bg-accent" />
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+              Menú
+            </span>
+          </div>
           <div className="flex flex-col gap-2">
             {nav.map((item, i) => (
               <a
@@ -112,10 +118,11 @@ export default function Header() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 style={{ transitionDelay: `${open ? i * 60 + 100 : 0}ms` }}
-                className={`rounded-2xl px-4 py-3 text-base font-medium text-foreground transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-primary/5 hover:text-primary ${
+                className={`relative rounded-2xl px-4 py-3 pl-8 text-base font-medium text-foreground transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent/10 hover:text-primary ${
                   open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                 }`}
               >
+                <span className="absolute left-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent" />
                 {item.label}
               </a>
             ))}
@@ -123,7 +130,7 @@ export default function Header() {
               href="#contacto"
               onClick={() => setOpen(false)}
               style={{ transitionDelay: `${open ? nav.length * 60 + 100 : 0}ms` }}
-              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-white transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-primary-dark shadow-[0_10px_24px_rgba(217,164,65,0.35)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
               }`}
             >
