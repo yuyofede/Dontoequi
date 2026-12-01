@@ -1,7 +1,7 @@
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/5493510000000?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
+      href="https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"

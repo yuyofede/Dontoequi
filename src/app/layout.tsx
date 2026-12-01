@@ -17,16 +17,16 @@ export const metadata: Metadata = {
   description:
     "DontoEqui en Córdoba. Especialistas en odontología equina: evaluación, flotado, extracciones y prevención para el bienestar de tu caballo.",
   keywords: [
-    "veterinaria Córdoba",
-    "clínica veterinaria Hippos",
-    "veterinario caballos",
-    "veterinaria perros y gatos",
-    "atención veterinaria Argentina",
+    "odontología equina",
+    "veterinaria equina Córdoba",
+    "flotado de dientes caballos",
+    "veterinario de caballos",
+    "DontoEqui",
   ],
   openGraph: {
-    title: "Clínica Veterinaria Hippos",
+    title: "DontoEqui | Odontología equina en Córdoba",
     description:
-      "Atención veterinaria de calidad para caballos, perros y gatos en Córdoba, Argentina.",
+      "Odontología equina con atención en campo en la Provincia de Córdoba: evaluación, flotado, extracciones y control preventivo.",
     locale: "es_AR",
     type: "website",
   },

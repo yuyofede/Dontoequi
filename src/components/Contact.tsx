@@ -43,35 +43,48 @@ export default function Contact() {
           </h2>
           <p className="mt-4 text-muted">
             Completá el formulario y nos pondremos en contacto para coordinar la
-            atención de tu animal. También podés llamarnos o visitarnos.
+            atención de tu animal. También podés escribirnos por WhatsApp.
           </p>
-          <div className="mt-8 space-y-4 text-sm">
+
+          <div className="mt-8 rounded-2xl border border-border bg-card p-6">
+            <p className="font-semibold">Guadalupe Pérez Fernández</p>
+            <p className="text-sm text-muted">Médica Veterinaria · M.P. 3026</p>
+          </div>
+
+          <div className="mt-6 space-y-4 text-sm">
+            <div className="flex items-start gap-3">
+              <span className="text-primary text-lg">💬</span>
+              <div>
+                <p className="font-semibold">WhatsApp</p>
+                <a
+                  href="https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted transition-colors hover:text-primary"
+                >
+                  2622671318
+                </a>
+              </div>
+            </div>
             <div className="flex items-start gap-3">
               <span className="text-primary text-lg">📍</span>
               <div>
-                <p className="font-semibold">Dirección</p>
-                <p className="text-muted">Córdoba, Argentina</p>
+                <p className="font-semibold">Atención</p>
+                <p className="text-muted">En campo · Provincia de Córdoba</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">📞</span>
+              <span className="text-primary text-lg">📷</span>
               <div>
-                <p className="font-semibold">Teléfono</p>
-                <p className="text-muted">+54 9 351 000 0000</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">✉️</span>
-              <div>
-                <p className="font-semibold">Email</p>
-                <p className="text-muted">contacto@clinicahippos.com.ar</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">🕐</span>
-              <div>
-                <p className="font-semibold">Horarios</p>
-                <p className="text-muted">Lun a Sáb 8:00 a 20:00 · Urgencias 24/7</p>
+                <p className="font-semibold">Instagram</p>
+                <a
+                  href="https://www.instagram.com/dontoequi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted transition-colors hover:text-primary"
+                >
+                  Ig DontoEqui · Odontología Equina
+                </a>
               </div>
             </div>
           </div>
