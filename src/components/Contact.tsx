@@ -1,6 +1,5 @@
 "use client";
 
-import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -50,48 +49,6 @@ export default function Contact() {
           <div className="mt-8 rounded-2xl border border-border bg-card p-6">
             <p className="font-semibold">Guadalupe Pérez Fernández</p>
             <p className="text-sm text-muted">Médica Veterinaria · M.P. 3026</p>
-          </div>
-
-          <div className="mt-6 space-y-4 text-sm">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366]">
-                <WhatsAppIcon className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-semibold">WhatsApp</p>
-                <a
-                  href="https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted transition-colors hover:text-primary"
-                >
-                  2622671318
-                </a>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="text-primary text-lg">📍</span>
-              <div>
-                <p className="font-semibold">Atención</p>
-                <p className="text-muted">En campo · Provincia de Córdoba</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
-                <InstagramIcon className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-semibold">Instagram</p>
-                <a
-                  href="https://www.instagram.com/dontoequi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted transition-colors hover:text-primary"
-                >
-                  Ig DontoEqui · Odontología Equina
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 
