@@ -1,14 +1,9 @@
 import Image from "next/image";
-
-const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M186.1 52.1C169.3 39.1 148.7 32 127.5 32C74.7 32 32 74.7 32 127.5v6.2c0 15.8 3.7 31.3 10.7 45.5l23.5 47.1c4.5 8.9 7.6 18.4 9.4 28.2l36.7 205.8c2 11.2 11.6 19.4 22.9 19.8s21.4-7.4 24-18.4l28.9-121.3C192.2 323.7 207 312 224 312s31.8 11.7 35.8 28.3l28.9 121.3c2.6 11.1 12.7 18.8 24 18.4s20.9-8.6 22.9-19.8l36.7-205.8c1.8-9.8 4.9-19.3 9.4-28.2l23.5-47.1c7.1-14.1 10.7-29.7 10.7-45.5v-2.1c0-55-44.6-99.6-99.6-99.6c-24.1 0-47.4 8.8-65.6 24.6l-3.2 2.8 19.5 15.2c7 5.4 8.2 15.5 2.8 22.5s-15.5 8.2-22.5 2.8l-24.4-19-37-28.8z" />
-  </svg>
-);
+import { ToothIcon } from "@/components/icons";
 
 const WandIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M234.7 42.7L197 56.8c-3 1.1-5 4-5 7.2s2 6.1 5 7.2l37.7 14.1L248.8 123c1.1 3 4 5 7.2 5s6.1-2 7.2-5l14.1-37.7L315 71.2c3-1.1 5-4 5-7.2s-2-6.1-5-7.2L277.3 42.7 263.2 5c-1.1-3-4-5-7.2-5s-6.1 2-7.2 5L234.7 42.7zM46.1 395.4c-18.7 18.7-18.7 49.1 0 67.9l34.6 34.6c18.7 18.7 49.1 18.7 67.9 0L529.9 116.5c18.7-18.7 18.7-49.1 0-67.9L495.3 14.1c-18.7-18.7-49.1-18.7-67.9 0L46.1 395.4zM484.6 82.6l-105 105-23.3-23.3 105-105 23.3 23.3zM7.5 117.2C3 118.9 0 123.2 0 128s3 9.1 7.5 10.8L64 160l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L128 160l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L128 96 106.8 39.5C105.1 35 100.8 32 96 32s-9.1 3-10.8 7.5L64 96 7.5 117.2zm352 256c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L416 416l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8 7.5L480 416l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L480 352l-21.2-56.5c-1.7-4.5-6-7.5-10.8-7.5s-9.1 3-10.8 7.5L416 352l-56.5 21.2z" />
+    <path d="M234.7 42.7L197 56.8c-3 1.1-5 4-5 7.2s2 6.1 5 7.2l37.7 14.1L248.8 123c1.1 3 4 5 7.2 5s6.1-2 7.2-5l14.1-37.7L315 71.2c3-1.1 5-4 5-7.2s-2-6.1-5-7.2L277.3 42.7 263.2 5c-1.1-3-4-5-7.2-5s-6.1 2-7.2 5L234.7 42.7zM46.1 395.4c-18.7 18.7-18.7 49.1 0 67.9l34.6 34.6c18.7 18.7 49.1 18.7 67.9 0L529.9 116.5c18.7-18.7 18.7-49.1 0-67.9L495.3 14.1c-18.7-18.7-49.1-18.7-67.9 0L46.1 395.4zM484.6 82.6l-105 105-23.3-23.3 105-105 23.3 23.3zM7.5 117.2C3 118.9 0 123.2 0 128s3 9.1 7.5 10.8L64 160l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L128 160l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L128 96 106.8 39.5C105.1 35 100.8 32 96 32s-9.1 3-10.8 7.5L64 96 7.5 117.2zm352 256c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L416 416l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L480 416l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L480 352l-21.2-56.5c-1.7-4.5-6-7.5-10.8-7.5s-9.1 3-10.8 7.5L416 352l-56.5 21.2z" />
   </svg>
 );
 
@@ -30,68 +25,112 @@ const ShieldHeartIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const HorseIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 640 512" fill="currentColor" aria-hidden="true" {...props}>
-    <path d="M64 464V316.9c0-108.4 68.3-205.1 170.5-241.3L404.2 15.5C425.6 7.9 448 23.8 448 46.4c0 11-5.5 21.2-14.6 27.3L400 96c48.1 0 91.2 29.8 108.1 74.9l48.6 129.5c11.8 31.4 4.1 66.8-19.6 90.5c-16 16-37.8 25.1-60.5 25.1h-3.4c-26.1 0-50.9-11.6-67.6-31.7l-32.3-38.7c-11.7 4.1-24.2 6.4-37.3 6.4l-.1 0 0 0c-6.3 0-12.5-.5-18.6-1.5c-3.6-.6-7.2-1.4-10.7-2.3l0 0c-28.9-7.8-53.1-26.8-67.8-52.2c-4.4-7.6-14.2-10.3-21.9-5.8s-10.3 14.2-5.8 21.9c24 41.5 68.3 70 119.3 71.9l47.2 70.8c4 6.1 6.2 13.2 6.2 20.4c0 20.3-16.5 36.8-36.8 36.8H112c-26.5 0-48-21.5-48-48zM392 224a24 24 0 1 0 0-48 24 24 0 1 0 0 48z" />
-  </svg>
-);
-
-type Service = { icon: React.ReactElement; image: string; title: string; desc: string; delay?: number };
+type Service = {
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  image: string;
+  title: string;
+  desc: string;
+};
 
 const services: Service[] = [
-  { icon: <ToothIcon />, image: '/evaluacion-odontologica-equina.webp', title: 'Evaluación odontológica', desc: 'Examen completo de la cavidad oral y diagnóstico preciso.' },
-  { icon: <WandIcon />, image: '/flotado-de-dientes-caballos.webp', title: 'Flotado de dientes', desc: 'Corrección de puntas y superficies para una masticación correcta.' },
-  { icon: <ScissorsIcon />, image: '/extracciones-dentales-caballos.webp', title: 'Extracciones', desc: 'Extracción segura de dientes comprometidos.' },
-  { icon: <ArrowsIcon />, image: '/maloclusiones-equinas-caballos.webp', title: 'Maloclusiones', desc: 'Tratamiento de desalineaciones y problemas de mordida.' },
-  { icon: <ShieldHeartIcon />, image: '/control-preventivo-equino.webp', title: 'Control preventivo', desc: 'Chequeos periódicos para evitar complicaciones futuras.' },
+  {
+    icon: ToothIcon,
+    image: "/evaluacion-odontologica-equina.webp",
+    title: "Evaluación odontológica",
+    desc: "Examen completo de la cavidad oral y diagnóstico preciso.",
+  },
+  {
+    icon: WandIcon,
+    image: "/flotado-de-dientes-caballos.webp",
+    title: "Flotado de dientes",
+    desc: "Corrección de puntas y superficies para una masticación correcta.",
+  },
+  {
+    icon: ScissorsIcon,
+    image: "/extracciones-dentales-caballos.webp",
+    title: "Extracciones",
+    desc: "Extracción segura de dientes comprometidos.",
+  },
+  {
+    icon: ArrowsIcon,
+    image: "/maloclusiones-equinas-caballos.webp",
+    title: "Maloclusiones",
+    desc: "Tratamiento de desalineaciones y problemas de mordida.",
+  },
+  {
+    icon: ShieldHeartIcon,
+    image: "/control-preventivo-equino.webp",
+    title: "Control preventivo",
+    desc: "Chequeos periódicos para evitar complicaciones futuras.",
+  },
 ];
-
-function ServiceCard({ icon, image, title, desc, delay = 0 }: Service) {
-  return (
-    <div className="group rounded-[2rem] bg-primary/5 p-2 ring-1 ring-primary/10 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 reveal" style={{ transitionDelay: `${delay}ms` }}>
-      <div className="overflow-hidden rounded-[calc(2rem-0.5rem)] bg-card shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
-        {image && (
-          <div className="relative aspect-[4/3] overflow-hidden">
-            <Image
-              src={image}
-              alt={`${title} en caballos · odontología equina en Córdoba`}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
-            />
-          </div>
-        )}
-        <div className="p-6">
-          <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-dark text-white shadow-sm transition-all duration-500 group-hover:scale-105 group-hover:from-accent group-hover:to-[#b8862f]">
-            <span className="h-6 w-6">{icon}</span>
-          </div>
-          <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-          <p className="mt-2 text-sm text-muted">{desc}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24 lg:py-32 bg-card/40 reveal">
+    <section id="servicios" className="reveal border-b border-border py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-sm font-semibold text-primary uppercase tracking-wider">Servicios</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Odontología equina especializada</h2>
-          <p className="mt-4 text-muted">Atención odontológica integral para caballos en la Provincia de Córdoba: diagnóstico, tratamiento y prevención para una correcta masticación y bienestar.</p>
-        </div>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <h2 className="display text-4xl text-primary sm:text-5xl">
+                Servicios de odontología equina
+              </h2>
+              <p className="mt-5 max-w-[40ch] text-base leading-relaxed text-muted">
+                Atención odontológica integral para caballos en la Provincia de
+                Córdoba: diagnóstico, tratamiento y prevención para una correcta
+                masticación y bienestar.
+              </p>
+              <a
+                href="#contacto"
+                className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
+              >
+                Consultar disponibilidad
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
 
-        <div className="mt-12">
-          <h3 className="text-xl font-semibold flex items-center gap-2">
-            <HorseIcon className="h-6 w-6 text-primary" />
-            Odontología equina
-          </h3>
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => (
-              <ServiceCard key={s.title} {...s} delay={i * 100} />
-            ))}
+          <div className="lg:col-span-8">
+            <ul className="border-t border-border">
+              {services.map((service) => {
+                const Icon = service.icon;
+                return (
+                  <li key={service.title} className="border-b border-border">
+                    <a
+                      href="#contacto"
+                      className="group grid items-center gap-5 py-6 sm:grid-cols-[8rem_1fr_auto]"
+                    >
+                      <div className="relative hidden h-24 w-32 overflow-hidden bg-card sm:block">
+                        <Image
+                          src={service.image}
+                          alt={`${service.title} en caballos · odontología equina en Córdoba`}
+                          fill
+                          sizes="112px"
+                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <Icon className="h-4 w-4 shrink-0 text-accent-ink" />
+                          <h3 className="display text-2xl text-primary">
+                            {service.title}
+                          </h3>
+                        </div>
+                        <p className="mt-1.5 max-w-[52ch] text-sm leading-relaxed text-muted">
+                          {service.desc}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className="hidden text-lg text-accent-ink transition-transform duration-300 group-hover:translate-x-1 sm:block"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>

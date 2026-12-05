@@ -29,26 +29,40 @@ export default function Faq() {
   };
 
   return (
-    <section id="preguntas" className="py-24 lg:py-32 reveal">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-          Preguntas frecuentes
-        </span>
-        <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-          Odontología equina en Córdoba: tus dudas
-        </h2>
-        <div className="mt-10 divide-y divide-border rounded-3xl border border-border bg-card">
-          {faqs.map((f) => (
-            <details key={f.q} className="group px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span className="text-accent transition-transform duration-300 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm text-muted">{f.a}</p>
-            </details>
-          ))}
+    <section id="preguntas" className="reveal border-b border-border py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 className="display text-4xl text-primary sm:text-5xl">
+              Preguntas frecuentes
+            </h2>
+            <p className="mt-5 max-w-[38ch] text-base leading-relaxed text-muted">
+              Lo que más nos consultan antes de coordinar la visita al campo.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 lg:col-start-6">
+            <div className="border-t border-border">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-border">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
+                    <span className="display text-xl text-primary sm:text-2xl">
+                      {faq.q}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 text-xl leading-none text-accent-ink transition-transform duration-300 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-[62ch] pb-6 text-sm leading-relaxed text-muted">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <script

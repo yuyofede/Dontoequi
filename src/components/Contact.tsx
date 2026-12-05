@@ -4,6 +4,12 @@ import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const fieldClass =
+  "w-full border-b border-border bg-transparent py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
+
+const labelClass =
+  "block text-[10px] uppercase tracking-[0.24em] text-muted mb-1";
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -32,114 +38,121 @@ export default function Contact() {
   }
 
   return (
-    <section id="contacto" className="py-24 lg:py-32 bg-card/40 reveal">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
-        <div>
-          <span className="text-sm font-semibold text-primary uppercase tracking-wider">
-            Contacto
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-            Pedí tu turno o consultá
-          </h2>
-          <p className="mt-4 text-muted">
-            Completá el formulario y nos pondremos en contacto para coordinar la
-            atención de tu caballo. También podés escribirnos por WhatsApp.
-          </p>
-
-          <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-            <p className="font-semibold">Guadalupe Pérez Fernández</p>
-            <p className="text-sm text-muted">Médica Veterinaria · M.P. 3026</p>
-          </div>
-        </div>
-
-        <div className="rounded-[2rem] bg-primary/5 p-2 ring-1 ring-primary/10">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-[calc(2rem-0.5rem)] bg-card p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] space-y-5"
-          >
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="name">
-                Nombre
-              </label>
-              <input
-                id="name"
-                name="name"
-                required
-                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="phone">
-                Teléfono
-              </label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required
-                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1.5" htmlFor="email">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1.5" htmlFor="service">
-              Servicio
-            </label>
-            <select
-              id="service"
-              name="service"
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-            >
-              <option value="">Seleccionar (opcional)</option>
-              <option>Evaluación odontológica</option>
-              <option>Flotado de dientes</option>
-              <option>Extracciones</option>
-              <option>Maloclusiones</option>
-              <option>Control preventivo</option>
-              <option>Otro</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1.5" htmlFor="message">
-              Mensaje
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={4}
-              className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={status === "loading"}
-            className="w-full rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors disabled:opacity-60"
-          >
-            {status === "loading" ? "Enviando..." : "Enviar consulta"}
-          </button>
-          {message && (
-            <p
-              className={`text-sm ${
-                status === "success" ? "text-primary" : "text-red-600"
-              }`}
-            >
-              {message}
+    <section id="contacto" className="bg-card/60 py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <h2 className="display text-4xl text-primary sm:text-5xl">
+              Pedí tu turno
+            </h2>
+            <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-muted">
+              Completá el formulario y nos pondremos en contacto para coordinar
+              la atención de tu caballo. También podés escribirnos por WhatsApp.
             </p>
-          )}
-          </form>
+
+            <div className="mt-12 border-t border-accent/70 pt-5">
+              <p className="display text-xl text-primary">
+                Guadalupe Pérez Fernández
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                Médica Veterinaria · M.P. 3026
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <form
+              onSubmit={handleSubmit}
+              className="border border-border bg-background p-6 sm:p-9"
+            >
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass} htmlFor="name">
+                    Nombre
+                  </label>
+                  <input id="name" name="name" required className={fieldClass} />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="phone">
+                    Teléfono
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    className={fieldClass}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <label className={labelClass} htmlFor="email">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  className={fieldClass}
+                />
+              </div>
+
+              <div className="mt-6">
+                <label className={labelClass} htmlFor="service">
+                  Servicio
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  className={`${fieldClass} appearance-none`}
+                >
+                  <option value="">Seleccionar (opcional)</option>
+                  <option>Evaluación odontológica</option>
+                  <option>Flotado de dientes</option>
+                  <option>Extracciones</option>
+                  <option>Maloclusiones</option>
+                  <option>Control preventivo</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+
+              <div className="mt-6">
+                <label className={labelClass} htmlFor="message">
+                  Mensaje
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  className={`${fieldClass} resize-none`}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="mt-8 flex w-full items-center justify-between bg-primary px-6 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark disabled:opacity-60"
+              >
+                {status === "loading" ? "Enviando..." : "Enviar consulta"}
+                <span aria-hidden="true" className="text-accent-bright">
+                  ↗
+                </span>
+              </button>
+
+              {message && (
+                <p
+                  role="status"
+                  className={`mt-4 text-sm ${
+                    status === "success" ? "text-primary" : "text-red-700"
+                  }`}
+                >
+                  {message}
+                </p>
+              )}
+            </form>
+          </div>
         </div>
       </div>
     </section>

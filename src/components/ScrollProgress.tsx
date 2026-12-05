@@ -16,9 +16,9 @@ export default function ScrollProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className="fixed top-0 left-0 z-50 h-1 w-full bg-transparent">
+    <div className="fixed top-0 left-0 z-[60] h-[2px] w-full bg-transparent">
       <div
-        className="h-full bg-primary transition-[width] duration-150 ease-out"
+        className="h-full bg-accent transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

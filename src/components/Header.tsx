@@ -1,144 +1,150 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const nav = [
   { label: "Inicio", href: "#inicio" },
   { label: "Servicios", href: "#servicios" },
   { label: "Nosotros", href: "#nosotros" },
+  { label: "Preguntas", href: "#preguntas" },
   { label: "Contacto", href: "#contacto" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
-  return (
-    <header className="sticky top-0 z-40 px-4 pt-4">
-      <div className="mx-auto max-w-7xl">
-        <div className="relative flex items-center justify-between gap-6 rounded-full border border-accent/40 bg-white/70 px-4 py-2 shadow-[0_8px_30px_rgba(217,164,65,0.18)] backdrop-blur-xl md:border-white/10 md:shadow-[0_8px_30px_rgba(5,52,87,0.08)] dark:bg-black/40">
-          {/* Hamburger (mobile) */}
-          <button
-            type="button"
-            aria-label="Abrir menú"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
-          >
-            <span
-              className={`block h-0.5 w-6 bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                open ? "translate-y-2 rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-foreground transition-opacity duration-300 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-foreground transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-                open ? "-translate-y-2 -rotate-45" : ""
-              }`}
-            />
-          </button>
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-          {/* Logo: centered on mobile, left on desktop */}
-          <Link
-            href="#inicio"
-            className="group absolute left-1/2 -translate-x-1/2 flex items-center gap-3 md:static md:left-auto md:translate-x-0"
-          >
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <Link href="#inicio" className="flex items-center gap-3">
             <img
               src="/logo-dontoequi.svg"
               alt="DontoEqui — odontología equina en Córdoba"
               width={1024}
               height={765}
-              className="h-16 w-auto rounded-xl object-contain transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 md:h-12"
+              className="h-14 w-auto rounded-[3px] md:h-10"
             />
-            <span className="hidden text-sm font-semibold tracking-tight text-foreground sm:block">
-              DontoEqui
+            <span className="flex flex-col leading-none">
+              <span className="display text-[1.15rem] text-primary">DontoEqui</span>
+              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.3em] text-muted sm:block">
+                Odontología equina
+              </span>
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-primary"
+                className="link-underline text-sm text-foreground/80 transition-colors hover:text-primary"
               >
                 {item.label}
-                <span className="absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:w-6" />
               </a>
             ))}
           </nav>
 
-          {/* CTA */}
-          <a
-            href="#contacto"
-            className="group hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-[0.98] md:inline-flex"
-          >
-            Pedir turno
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1 group-hover:-translate-y-[1px] group-hover:scale-105">
-              ↗
-            </span>
-          </a>
-        </div>
-      </div>
-
-      {/* Mobile menu overlay */}
-      <div
-        className={`fixed inset-0 z-30 md:hidden ${
-          open ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-      >
-        <div
-          className={`absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity duration-500 ${
-            open ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={() => setOpen(false)}
-        />
-        <nav
-          className={`absolute left-4 right-4 top-24 rounded-3xl bg-card p-6 shadow-xl ring-1 ring-accent/30 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-            open
-              ? "translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-6 opacity-0"
-          }`}
-        >
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-6 bg-accent" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-              Menú
-            </span>
-          </div>
-          <div className="flex flex-col gap-2">
-            {nav.map((item, i) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                style={{ transitionDelay: `${open ? i * 60 + 100 : 0}ms` }}
-                className={`relative rounded-2xl px-4 py-3 pl-8 text-base font-medium text-foreground transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-accent/10 hover:text-primary ${
-                  open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                }`}
-              >
-                <span className="absolute left-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent" />
-                {item.label}
-              </a>
-            ))}
+          <div className="flex items-center gap-3">
             <a
               href="#contacto"
+              className="hidden items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark md:inline-flex"
+            >
+              Pedir turno
+              <span aria-hidden="true" className="text-accent-bright">
+                ↗
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Abrir menú"
+              aria-expanded={open}
+              className="flex items-center gap-2.5 border border-accent/70 bg-background/80 px-3 h-11 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary transition-colors duration-300 hover:border-accent md:hidden"
+            >
+              Menú
+              <span className="relative flex w-3.5 flex-col justify-center">
+                <span className="block h-px w-3.5 bg-primary" />
+                <span className="block h-px w-3.5 bg-primary" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        className={`fixed inset-0 z-50 bg-primary text-background transition-[opacity,visibility] duration-500 md:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="flex h-20 items-center justify-between border-b border-background/15 px-4">
+          <span className="display text-xl">DontoEqui</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Cerrar menú"
+            className="flex h-11 w-11 items-center justify-center border border-background/25 text-2xl leading-none text-accent-bright"
+          >
+            ×
+          </button>
+        </div>
+
+        <nav className="flex flex-col px-4 pt-6">
+          {nav.map((item, i) => (
+            <a
+              key={item.href}
+              href={item.href}
               onClick={() => setOpen(false)}
-              style={{ transitionDelay: `${open ? nav.length * 60 + 100 : 0}ms` }}
-              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-semibold text-primary-dark shadow-[0_10px_24px_rgba(217,164,65,0.35)] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              style={{ transitionDelay: `${open ? 120 + i * 55 : 0}ms` }}
+              className={`display border-b border-background/12 py-4 text-3xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
               }`}
             >
-              Pedir turno ↗
+              {item.label}
             </a>
-          </div>
+          ))}
         </nav>
+
+        <div className="px-4 pt-8">
+          <a
+            href="#contacto"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center justify-between bg-accent px-5 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-primary-dark"
+          >
+            Pedir turno
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div className="mt-6 space-y-2 text-sm text-background/70">
+            <p>
+              <a
+                className="link-underline text-background"
+                href="https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp 2622671318
+              </a>
+            </p>
+            <p>Atención en campo · Provincia de Córdoba</p>
+          </div>
+        </div>
       </div>
-    </header>
+    </>
   );
 }

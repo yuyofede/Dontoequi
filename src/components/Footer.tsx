@@ -1,79 +1,93 @@
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
-const whatsapp = "https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno";
+const whatsapp =
+  "https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno";
 const instagram = "https://www.instagram.com/dontoequi";
+
+const links = [
+  { label: "Servicios", href: "#servicios" },
+  { label: "Nosotros", href: "#nosotros" },
+  { label: "Preguntas", href: "#preguntas" },
+  { label: "Contacto", href: "#contacto" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-card/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div className="sm:col-span-2">
-          <p className="text-base font-semibold tracking-tight">DontoEqui</p>
-          <p className="text-sm text-muted">Odontología equina · Provincia de Córdoba</p>
-          <p className="mt-4 max-w-sm text-sm text-muted">
-            Atención en campo en toda la Provincia de Córdoba.
+    <footer className="bg-primary-dark text-background">
+      <div className="h-px w-full bg-accent/60" />
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-5">
+          <p className="display text-2xl">DontoEqui</p>
+          <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-background/70">
+            Odontología equina con atención en campo en toda la Provincia de
+            Córdoba.
           </p>
         </div>
 
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <div className="lg:col-span-3">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
             Consultas y turnos
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-muted">
+          <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+                className="inline-flex items-center gap-2 text-background transition-colors hover:text-accent-bright"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25D366]/10 text-[#25D366]">
-                  <WhatsAppIcon className="h-4 w-4" />
-                </span>
-                WhatsApp: 2622671318
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                2622671318
               </a>
             </li>
-            <li>Atención en campo · Provincia de Córdoba</li>
+            <li className="text-background/70">Atención en campo</li>
+            <li className="text-background/70">Provincia de Córdoba</li>
           </ul>
         </div>
 
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <div className="lg:col-span-2">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
             Seguinos
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-muted">
-            <li>
-              <a
-                href={instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
-                  <InstagramIcon className="h-4 w-4" />
-                </span>
-                Ig DontoEqui
-              </a>
-            </li>
-            <li>Odontología Equina</li>
-          </ul>
+          <a
+            href={instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm text-background transition-colors hover:text-accent"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
+              <InstagramIcon className="h-3.5 w-3.5" />
+            </span>
+            DontoEqui
+          </a>
         </div>
+
+        <nav className="lg:col-span-2" aria-label="Navegación del pie">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+            Navegación
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="link-underline text-background/70 transition-colors hover:text-background"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
-      <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted sm:flex-row sm:px-6 lg:px-8">
+      <div className="border-t border-background/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 DontoEqui. Córdoba, Argentina.</p>
-          <div className="flex gap-6">
-            <a href="#servicios" className="transition-colors hover:text-primary">
-              Servicios
-            </a>
-            <a href="#nosotros" className="transition-colors hover:text-primary">
-              Nosotros
-            </a>
-            <a href="#contacto" className="transition-colors hover:text-primary">
-              Contacto
-            </a>
-          </div>
+          <a href="#inicio" className="link-underline self-start sm:self-auto">
+            Volver arriba ↑
+          </a>
         </div>
       </div>
     </footer>
