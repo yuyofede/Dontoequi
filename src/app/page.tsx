@@ -1,3 +1,5 @@
+"use client";
+
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
@@ -9,6 +11,7 @@ import Motion from "@/components/Motion";
 import ScrollProgress from "@/components/ScrollProgress";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import LoaderWrapper from "@/components/LoaderWrapper";
 
 export default function Home() {
   return (
@@ -24,6 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <LoaderWrapper />
       <Motion />
       <ScrollProgress />
     </>
