@@ -230,25 +230,6 @@ export default function Loader() {
           />
         ))}
       </svg>
-
-      <div className="absolute bottom-8 right-6 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={togglePause}
-          disabled={reduced}
-          className="border border-white/30 px-4 py-2 text-xs uppercase tracking-[0.18em] text-white transition-colors hover:border-white/60 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {paused ? "Reanudar" : "Pausar"}
-        </button>
-        <button
-          type="button"
-          onClick={replay}
-          disabled={reduced}
-          className="border border-white/30 px-4 py-2 text-xs uppercase tracking-[0.18em] text-white transition-colors hover:border-white/60 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Repetir
-        </button>
-      </div>
     </div>
   );
 }
