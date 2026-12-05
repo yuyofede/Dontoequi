@@ -202,34 +202,34 @@ export default function Loader() {
       role="status"
       aria-live="polite"
       aria-label="DontoEqui"
-      className="fixed inset-0 z-[90] flex items-center justify-center"
-      style={{ background: "#032432", opacity: 1, transition: "opacity 600ms ease" }}
+      className="fixed inset-0 z-[90] block"
+      style={{ background: "var(--primary-dark)", opacity: 1, transition: "opacity 600ms ease" }}
     >
-      <div className="loader-stage">
-        <svg
-          ref={svgRef}
-          viewBox="0 0 1024 765"
-          width="100%"
-          height="auto"
-          role="img"
-          aria-label="DontoEqui"
-        >
-          {LOGO_PATHS.map((p, i) => (
-            <path
-              key={p.key}
-              ref={(el) => {
-                pathRefs.current[i] = el;
-              }}
-              d={p.d}
-              fill={p.fill}
-              stroke={p.stroke}
-              strokeWidth={p.sw}
-              fillRule="evenodd"
-              strokeLinejoin="round"
-            />
-          ))}
-        </svg>
-      </div>
+      <svg
+        ref={svgRef}
+        viewBox="0 0 1024 765"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="xMidYMid meet"
+        role="img"
+        aria-label="DontoEqui"
+        style={{ width: "100%", height: "100%", display: "block" }}
+      >
+        {LOGO_PATHS.map((p, i) => (
+          <path
+            key={p.key}
+            ref={(el) => {
+              pathRefs.current[i] = el;
+            }}
+            d={p.d}
+            fill={p.fill}
+            stroke={p.stroke}
+            strokeWidth={p.sw}
+            fillRule="evenodd"
+            strokeLinejoin="round"
+          />
+        ))}
+      </svg>
 
       <div className="absolute bottom-8 right-6 flex items-center gap-3">
         <button
