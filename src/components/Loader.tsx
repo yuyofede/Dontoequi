@@ -203,7 +203,7 @@ export default function Loader() {
       aria-live="polite"
       aria-label="DontoEqui"
       className="fixed inset-0 z-[90] block"
-      style={{ background: "var(--primary-dark)", opacity: 1, transition: "opacity 600ms ease" }}
+      style={{ background: "transparent", opacity: 1, transition: "opacity 600ms ease" }}
     >
       <svg
         ref={svgRef}
