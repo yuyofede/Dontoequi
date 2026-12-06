@@ -60,14 +60,15 @@ export default function Hero() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="hero-frame relative aspect-[4/3] w-full overflow-hidden border border-border bg-card sm:aspect-[4/5]">
+            <div className="hero-frame relative aspect-[4/3] w-full overflow-hidden border border-border bg-card">
               <NextImage
-                src="/odontologia-equina-en-cordoba.webp"
+                src="/evaluacion-odontologica-equina.webp"
                 alt="Odontología equina en Córdoba: atención a caballos en campo - DontoEqui"
                 fill
-                priority
+                preload
+                quality={90}
                 sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover"
+                className="object-cover object-center"
               />
             </div>
             <p className="mt-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-muted">

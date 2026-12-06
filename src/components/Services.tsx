@@ -35,7 +35,7 @@ type Service = {
 const services: Service[] = [
   {
     icon: ToothIcon,
-    image: "/evaluacion-odontologica-equina.webp",
+    image: "/odontologia-equina-en-cordoba.webp",
     title: "Evaluación odontológica",
     desc: "Examen completo de la cavidad oral y diagnóstico preciso.",
   },
@@ -98,15 +98,16 @@ export default function Services() {
                   <li key={service.title} className="border-b border-border">
                     <a
                       href="#contacto"
-                      className="group grid items-center gap-5 py-6 sm:grid-cols-[8rem_1fr_auto]"
+                      className="group grid grid-cols-[7rem_1fr] items-start gap-4 py-6 sm:grid-cols-[8rem_1fr_auto] sm:items-center sm:gap-5"
                     >
-                      <div className="relative hidden h-24 w-32 overflow-hidden bg-card sm:block">
+                      <div className="relative h-28 w-28 overflow-hidden bg-card sm:h-32 sm:w-32">
                         <Image
                           src={service.image}
                           alt={`${service.title} en caballos · odontología equina en Córdoba`}
                           fill
-                          sizes="112px"
-                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                          quality={90}
+                          sizes="(min-width: 640px) 128px, 112px"
+                          className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                         />
                       </div>
                       <div>
