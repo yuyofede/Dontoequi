@@ -30,7 +30,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-logo-navy">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <Link href="#inicio" className="flex items-center gap-3">
             <img
@@ -38,14 +38,8 @@ export default function Header() {
               alt="DontoEqui — odontología equina en Córdoba"
               width={1024}
               height={765}
-              className="h-14 w-auto rounded-[3px] md:h-10"
+              className="h-16 w-auto"
             />
-            <span className="flex flex-col leading-none">
-              <span className="display text-[1.15rem] text-primary">DontoEqui</span>
-              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.3em] text-muted sm:block">
-                Odontología equina
-              </span>
-            </span>
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
@@ -53,7 +47,7 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="link-underline text-sm text-foreground/80 transition-colors hover:text-primary"
+                className="link-underline text-sm text-white/75 transition-colors hover:text-white"
               >
                 {item.label}
               </a>
@@ -63,10 +57,10 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <a
               href="#contacto"
-              className="hidden items-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark md:inline-flex"
+              className="hidden items-center gap-2 bg-accent-bright px-5 py-3 text-sm font-medium text-primary transition-colors duration-300 hover:bg-white md:inline-flex"
             >
               Pedir turno
-              <span aria-hidden="true" className="text-accent-bright">
+              <span aria-hidden="true" className="text-primary">
                 ↗
               </span>
             </a>
@@ -75,12 +69,12 @@ export default function Header() {
               onClick={() => setOpen(true)}
               aria-label="Abrir menú"
               aria-expanded={open}
-              className="flex items-center gap-2.5 border border-accent/70 bg-background/80 px-3 h-11 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary transition-colors duration-300 hover:border-accent md:hidden"
+              className="flex items-center gap-2.5 border border-accent-bright/70 bg-transparent px-3 h-11 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-bright transition-colors duration-300 hover:border-accent-bright md:hidden"
             >
               Menú
               <span className="relative flex w-3.5 flex-col justify-center">
-                <span className="block h-px w-3.5 bg-primary" />
-                <span className="block h-px w-3.5 bg-primary" />
+                <span className="block h-px w-3.5 bg-accent-bright" />
+                <span className="block h-px w-3.5 bg-accent-bright" />
               </span>
             </button>
           </div>
@@ -88,13 +82,19 @@ export default function Header() {
       </header>
 
       <div
-        className={`fixed inset-0 z-50 bg-primary text-background transition-[opacity,visibility] duration-500 md:hidden ${
+        className={`fixed inset-0 z-50 bg-logo-navy text-background transition-[opacity,visibility] duration-500 md:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         aria-hidden={!open}
       >
         <div className="flex h-20 items-center justify-between border-b border-background/15 px-4">
-          <span className="display text-xl">DontoEqui</span>
+          <img
+            src="/logo-dontoequi.svg"
+            alt="DontoEqui — odontología equina en Córdoba"
+            width={1024}
+            height={765}
+            className="h-14 w-auto"
+          />
           <button
             type="button"
             onClick={() => setOpen(false)}

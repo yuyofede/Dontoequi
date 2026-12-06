@@ -5,6 +5,7 @@
   --foreground: #0a2027;
   --primary: #053457;
   --primary-dark: #032432;
+  --logo-navy: #013356;
   --accent: #c39a4e;
   --accent-ink: #8a6626;
   --accent-display: #a87f39;
@@ -19,6 +20,7 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-logo-navy: var(--logo-navy);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-display: var(--accent-display);
