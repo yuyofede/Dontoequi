@@ -36,27 +36,6 @@ export default function Hero() {
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-
-            <dl className="hero-rise hero-delay-4 mt-12 grid gap-5 border-t border-border pt-6 sm:grid-cols-3">
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
-                  Modalidad
-                </dt>
-                <dd className="mt-2 text-sm text-foreground">Atención en campo</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
-                  Cobertura
-                </dt>
-                <dd className="mt-2 text-sm text-foreground">Provincia de Córdoba</dd>
-              </div>
-              <div>
-                <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
-                  Turnos
-                </dt>
-                <dd className="mt-2 text-sm text-foreground">Por WhatsApp</dd>
-              </div>
-            </dl>
           </div>
 
           <div className="md:col-span-5">
@@ -76,6 +55,27 @@ export default function Hero() {
               Evaluación y flotado en campo
             </p>
           </div>
+
+          <dl className="hero-rise hero-delay-4 grid gap-5 border-t border-border pt-6 sm:grid-cols-3 md:col-span-7">
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+                Modalidad
+              </dt>
+              <dd className="mt-2 text-sm text-foreground">Atención en campo</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+                Cobertura
+              </dt>
+              <dd className="mt-2 text-sm text-foreground">Provincia de Córdoba</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+                Turnos
+              </dt>
+              <dd className="mt-2 text-sm text-foreground">Por WhatsApp</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
