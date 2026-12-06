@@ -42,7 +42,7 @@ export default function Footer() {
               </a>
             </li>
             <li className="text-background/70">Atención en campo</li>
-            <li className="text-background/70">Provincia de Córdoba</li>
+            <li className="text-background/70">Toda la Provincia de Córdoba</li>
           </ul>
         </div>
 

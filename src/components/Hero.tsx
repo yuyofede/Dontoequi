@@ -67,7 +67,7 @@ export default function Hero() {
               <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
                 Cobertura
               </dt>
-              <dd className="mt-2 text-sm text-foreground">Provincia de Córdoba</dd>
+              <dd className="mt-2 text-sm text-foreground">Toda la Provincia de Córdoba</dd>
             </div>
             <div>
               <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">

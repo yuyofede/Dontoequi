@@ -141,7 +141,7 @@ export default function Header() {
                 WhatsApp 2622671318
               </a>
             </p>
-            <p>Atención en campo · Provincia de Córdoba</p>
+            <p>Atención en campo · Toda la Provincia de Córdoba</p>
           </div>
         </div>
       </div>
