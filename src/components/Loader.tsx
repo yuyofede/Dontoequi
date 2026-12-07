@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { LOGO_PATHS } from "./loaderPaths";
 
 const ease = (v: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, v)));
+// ease-out para la salida: baja rápido al principio y se apaga despacio,
+// así el final no se siente cortado.
+const easeOut = (v: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 // Timeline (ms) — adaptada del ciclo "draw → fill → hold → reset" a una
@@ -11,10 +14,12 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const DRAW_MS = 2650;
 const CROSSFADE_START_MS = 3100;
 const CROSSFADE_MS = 700;
-const HOLD_END_MS = 5000;
-const FADE_OUT_START_MS = 5000;
+const HOLD_END_MS = 4800;
+const EXIT_START_MS = HOLD_END_MS;
+const LOGO_FADE_MS = 320;
+const FADE_OUT_START_MS = 5100;
 const FADE_OUT_MS = 600;
-const CYCLE_MS = 5600;
+const CYCLE_MS = 5700;
 const STAGGER_MS = [0, 180];
 // El relleno se abre desde el contorno hacia adentro con una máscara. El
 // interior más profundo del logo queda a ~10,7 unidades del borde, así que un
@@ -119,7 +124,15 @@ export default function Loader() {
       });
 
       if (overlayRef.current) {
-        overlayRef.current.style.opacity = String(1 - clamp01((t - FADE_OUT_START_MS) / FADE_OUT_MS));
+        // Salida en dos tiempos: primero el logo se desvanece sobre el navy
+        // (no queda flotando sobre la página) y después el velo navy se
+        // disuelve con ease-out, así el final no se siente cortado.
+        const logoFade = clamp01((t - EXIT_START_MS) / LOGO_FADE_MS);
+        const veilFade = clamp01((t - FADE_OUT_START_MS) / FADE_OUT_MS);
+        overlayRef.current.style.opacity = String(1 - easeOut(veilFade));
+        if (svgRef.current) {
+          svgRef.current.style.opacity = String(1 - ease(logoFade));
+        }
       }
 
       if (finished) {
@@ -212,7 +225,7 @@ export default function Loader() {
       aria-live="polite"
       aria-label="DontoEqui"
       className="fixed inset-0 z-[90] block"
-      style={{ background: "var(--primary)", opacity: 1, transition: "opacity 600ms ease" }}
+      style={{ background: "var(--primary)", opacity: 1 }}
     >
       <svg
         ref={svgRef}
