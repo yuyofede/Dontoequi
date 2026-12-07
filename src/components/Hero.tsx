@@ -8,7 +8,7 @@ export default function Hero() {
           <div className="md:col-span-7">
             <h1 className="hero-rise display hero-delay-1 text-[clamp(2.6rem,5.4vw,4.75rem)] text-primary">
               Odontología equina para caballos en{" "}
-              <em className="display-italic text-accent-display">Córdoba</em>.
+              <span className="text-accent-display">Córdoba</span>.
             </h1>
             <p className="hero-rise hero-delay-2 mt-6 max-w-[54ch] text-lg leading-relaxed text-muted">
               Evaluación, flotado de dientes, extracciones y control preventivo

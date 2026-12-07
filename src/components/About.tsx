@@ -27,7 +27,7 @@ export default function About() {
         <div className="lg:col-span-6">
           <h2 className="display text-4xl sm:text-5xl">
             Especialistas en odontología equina en{" "}
-            <em className="display-italic text-accent-bright">Córdoba</em>
+            <span className="text-accent-bright">Córdoba</span>
           </h2>
           <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-background/80">
             En DontoEqui nos dedicamos exclusivamente a la salud dental de los
