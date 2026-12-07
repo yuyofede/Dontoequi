@@ -38,6 +38,18 @@ export default function About() {
             Nuestro compromiso es brindar una atención cercana, transparente y
             profesional, acompañándote en el cuidado de tu caballo.
           </p>
+
+          <div className="mt-8 border-t border-background/20 pt-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+              Trayectoria
+            </p>
+            <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-background/80">
+              Guadalupe Pérez Fernández se recibió de médica veterinaria en la
+              Universidad Nacional de Villa María en 2009. Entre 2010 y 2024
+              trabajó como veterinaria en el Ejército Argentino; hoy atiende
+              odontología equina a campo en toda la Provincia de Córdoba.
+            </p>
+          </div>
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8">

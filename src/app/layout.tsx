@@ -120,6 +120,12 @@ const structuredData = {
         name: "Guadalupe Pérez Fernández",
         jobTitle: "Médica Veterinaria",
         identifier: "M.P. 3026",
+        description:
+          "Médica veterinaria egresada de la Universidad Nacional de Villa María en 2009. Trabajó como veterinaria en el Ejército Argentino entre 2010 y 2024 y hoy atiende odontología equina a campo en la Provincia de Córdoba.",
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Universidad Nacional de Villa María",
+        },
       },
       sameAs: ["https://www.instagram.com/dontoequi"],
       contactPoint: {
