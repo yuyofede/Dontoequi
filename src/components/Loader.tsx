@@ -47,6 +47,15 @@ export default function Loader() {
   const [reduced, setReduced] = useState(false);
   const [done, setDone] = useState(false);
 
+  // Avisa a la página (el H1 del hero espera esto) que el velo ya terminó,
+  // así el settling arranca justo cuando se devela el contenido.
+  useEffect(() => {
+    if (!done) return;
+    const flag = window as Window & { __dontoequiLoaderDone?: boolean };
+    flag.__dontoequiLoaderDone = true;
+    window.dispatchEvent(new Event("dontoequi:loader-done"));
+  }, [done]);
+
   useEffect(() => {
     const overlay = overlayRef.current;
     const svg = svgRef.current;

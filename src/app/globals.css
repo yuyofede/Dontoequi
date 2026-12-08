@@ -132,6 +132,40 @@ body {
   animation: marquee 38s linear infinite;
 }
 
+/* ─── VERSO · settling type del H1 ──────────────────────────────────── */
+
+.hero-h1 .verso-line {
+  display: block;
+  overflow: hidden;
+  /* Aire abajo para las descendentes (g, q) sin abrir hueco entre líneas. */
+  padding-bottom: 0.09em;
+  margin-bottom: -0.09em;
+}
+
+.hero-h1 .verso-line > span {
+  display: block;
+  transform: translateY(110%) rotate(5deg);
+  transform-origin: left top;
+  will-change: transform;
+}
+
+.hero-h1.is-settled .verso-line > span {
+  animation: verso-settle 600ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
+@keyframes verso-settle {
+  from {
+    transform: translateY(110%) rotate(5deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.hero-h1 .verso-line-mid {
+  font-style: italic;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -147,5 +181,13 @@ body {
   }
   .animate-marquee {
     animation: none;
+  }
+  .hero-h1 .verso-line {
+    overflow: visible;
+  }
+  .hero-h1 .verso-line > span,
+  .hero-h1.is-settled .verso-line > span {
+    animation: none;
+    transform: none;
   }
 }
