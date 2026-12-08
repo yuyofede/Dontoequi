@@ -2,6 +2,7 @@
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Verso from "@/components/Verso";
 import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import About from "@/components/About";
@@ -19,6 +20,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Verso />
         <Marquee />
         <Services />
         <About />
