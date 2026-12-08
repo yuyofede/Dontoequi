@@ -6,9 +6,19 @@ export default function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 py-14 md:grid-cols-12 md:gap-16 lg:py-24">
           <div className="md:col-span-7">
-            <h1 className="hero-rise display hero-delay-1 text-[clamp(2.6rem,5.4vw,4.75rem)] text-primary">
-              Odontología equina para caballos en{" "}
-              <span className="text-accent-display">Córdoba</span>.
+            <h1 className="hero-h1 display text-[clamp(2.6rem,5.4vw,4.75rem)] text-primary">
+              <span className="verso-line block">
+                <span>Odontología equina para</span>
+              </span>
+              <span className="verso-line block">
+                <span>caballos en</span>
+              </span>
+              <span className="verso-line block">
+                <span className="text-accent-display verso-line-mid">
+                  Córdoba
+                  <span>.</span>
+                </span>
+              </span>
             </h1>
             <p className="hero-rise hero-delay-2 mt-6 max-w-[54ch] text-lg leading-relaxed text-muted">
               Evaluación, flotado de dientes, extracciones y control preventivo

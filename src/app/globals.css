@@ -163,6 +163,14 @@ body {
   font-style: italic;
 }
 
+.hero-h1 .verso-line > span {
+  animation: verso-settle 600ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
+.hero-h1 .verso-line > span.verso-line-mid {
+  font-style: italic;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
