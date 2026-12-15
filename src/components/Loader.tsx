@@ -9,22 +9,47 @@ const ease = (v: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(
 const easeOut = (v: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, v)), 3);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-// Timeline (ms) — adaptada del ciclo "draw → fill → hold → reset" a una
-// pantalla de carga: dibujo, crossfade outline→fill, hold, fade out y salida.
-const DRAW_MS = 2650;
-const CROSSFADE_START_MS = 3100;
+// Timeline (ms) — el logo se dibuja trazo por trazo (cada subtrazado entra con
+// su propio desfase, así el dibujo avanza por todo el logo en vez de aparecer
+// de golpe), después el relleno, un hold corto y una salida en dos tiempos:
+// primero se va el logo sobre el navy y recién después se disuelve el velo,
+// así el desvanecido final es sin logo.
+const DRAW_MS = 3400;
+// Ventana de cada subtrazado dentro del dibujo total.
+const STROKE_WINDOW_MS = DRAW_MS * 0.34;
+const CROSSFADE_START_MS = DRAW_MS + 250;
 const CROSSFADE_MS = 700;
-const HOLD_END_MS = 4800;
+const HOLD_END_MS = 4750;
 const EXIT_START_MS = HOLD_END_MS;
-const LOGO_FADE_MS = 320;
-const FADE_OUT_START_MS = 5100;
-const FADE_OUT_MS = 600;
-const CYCLE_MS = 5700;
-const STAGGER_MS = [0, 180];
+const LOGO_FADE_MS = 280;
+const FADE_OUT_START_MS = EXIT_START_MS + LOGO_FADE_MS + 40;
+const FADE_OUT_MS = 550;
+const CYCLE_MS = FADE_OUT_START_MS + FADE_OUT_MS;
 // El relleno se abre desde el contorno hacia adentro con una máscara. El
 // interior más profundo del logo queda a ~10,7 unidades del borde, así que un
 // trazo de 24 termina de rellenarlo justo al final del crossfade.
 const FILL_MASK_MAX_WIDTH = 24;
+
+// El `d` del logo es un solo path con ~20 subtrazados. Los separamos para
+// poder dibujarlos en secuencia.
+const splitSubpaths = (d: string) =>
+  d
+    .split(/(?=M)/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+const STROKES = LOGO_PATHS.flatMap((p) =>
+  splitSubpaths(p.d).map((d, i) => ({
+    id: `${p.key}-${i}`,
+    d,
+    stroke: p.stroke,
+    sw: p.sw,
+  }))
+);
+const STROKE_STEP_MS =
+  STROKES.length > 1
+    ? Math.max(0, (DRAW_MS - STROKE_WINDOW_MS) / (STROKES.length - 1))
+    : 0;
 
 export default function Loader() {
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -61,10 +86,8 @@ export default function Loader() {
     const svg = svgRef.current;
     if (!overlay || !svg) return;
 
-    const paths = LOGO_PATHS;
-
     const measure = () => {
-      paths.forEach((_, i) => {
+      STROKES.forEach((_, i) => {
         const el = pathRefs.current[i];
         if (!el) return;
         try {
@@ -89,47 +112,52 @@ export default function Loader() {
       const t = reducedNow ? HOLD_END_MS : clock.elapsed;
       const finished = reducedNow || clock.elapsed >= CYCLE_MS;
 
-      paths.forEach((p, i) => {
+      STROKES.forEach((s, i) => {
         const strokeEl = pathRefs.current[i];
-        const maskEl = maskRefs.current[i];
-        if (t < CROSSFADE_START_MS) {
-          const len = lengthsRef.current[i] || 0;
-          const start = STAGGER_MS[i] ?? 0;
-          const drawProg = clamp01((t - start) / DRAW_MS);
-          const dash = len * (1 - ease(drawProg));
-          if (strokeEl) {
-            strokeEl.style.fill = "none";
-            strokeEl.style.stroke = p.stroke;
-            strokeEl.style.strokeWidth = String(p.sw * 10);
-            strokeEl.style.strokeLinecap = "round";
-            strokeEl.style.strokeLinejoin = "round";
-            strokeEl.style.opacity = "1";
-            strokeEl.style.strokeDasharray = `${len} ${len}`;
-            strokeEl.style.strokeDashoffset = String(dash);
+        if (!strokeEl) return;
+        let len = lengthsRef.current[i];
+        if (!len) {
+          try {
+            len = strokeEl.getTotalLength();
+            lengthsRef.current[i] = len;
+          } catch {
+            len = 0;
           }
-          if (maskEl) maskEl.style.strokeWidth = "0";
-          return;
         }
+        const drawProg =
+          t >= CROSSFADE_START_MS
+            ? 1
+            : clamp01((t - i * STROKE_STEP_MS) / STROKE_WINDOW_MS);
+        const dash = len * (1 - ease(drawProg));
+        strokeEl.style.fill = "none";
+        strokeEl.style.stroke = s.stroke;
+        strokeEl.style.strokeWidth = String(s.sw * 10);
+        strokeEl.style.strokeLinecap = "round";
+        strokeEl.style.strokeLinejoin = "round";
+        strokeEl.style.opacity = "1";
+        strokeEl.style.strokeDasharray = `${len} ${len}`;
+        strokeEl.style.strokeDashoffset = String(dash);
+      });
 
-        // El relleno no cambia de opacidad (eso dejaba un instante gris que se
-        // leía como un salto). En su lugar crece desde el contorno hacia
-        // adentro con una máscara: el logo se solidifica sin cambiar de tamaño,
-        // grosor ni posición.
-        const fillProgress =
-          t < CROSSFADE_START_MS + CROSSFADE_MS
+      // El relleno no cambia de opacidad (eso dejaba un instante gris que se
+      // leía como un salto). En su lugar crece desde el contorno hacia
+      // adentro con una máscara: el logo se solidifica sin cambiar de tamaño,
+      // grosor ni posición.
+      const fillProgress =
+        t < CROSSFADE_START_MS
+          ? 0
+          : t < CROSSFADE_START_MS + CROSSFADE_MS
             ? ease(clamp01((t - CROSSFADE_START_MS) / CROSSFADE_MS))
             : 1;
 
-        if (strokeEl) {
-          strokeEl.style.strokeDashoffset = "0";
-          strokeEl.style.strokeWidth = String(p.sw * 10);
-          strokeEl.style.opacity = "1";
-        }
-        if (maskEl) {
-          maskEl.style.strokeWidth = String(
-            p.sw * 10 + fillProgress * (FILL_MASK_MAX_WIDTH - p.sw * 10)
-          );
-        }
+      LOGO_PATHS.forEach((p, i) => {
+        const maskEl = maskRefs.current[i];
+        if (!maskEl) return;
+        maskEl.style.strokeWidth = String(
+          t < CROSSFADE_START_MS
+            ? 0
+            : p.sw * 10 + fillProgress * (FILL_MASK_MAX_WIDTH - p.sw * 10)
+        );
       });
 
       if (overlayRef.current) {
@@ -271,26 +299,27 @@ export default function Loader() {
             </mask>
           ))}
         </defs>
-        {LOGO_PATHS.map((p, i) => (
-          <g key={p.key}>
-            <path
-              ref={(el) => {
-                pathRefs.current[i] = el;
-              }}
-              d={p.d}
-              fill="none"
-              stroke={p.stroke}
-              fillRule="evenodd"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d={p.d}
-              fill={p.fill}
-              fillRule="evenodd"
-              mask={`url(#loader-fill-mask-${p.key})`}
-            />
-          </g>
+        {STROKES.map((s, i) => (
+          <path
+            key={s.id}
+            ref={(el) => {
+              pathRefs.current[i] = el;
+            }}
+            d={s.d}
+            fill="none"
+            stroke={s.stroke}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+        {LOGO_PATHS.map((p) => (
+          <path
+            key={`fill-${p.key}`}
+            d={p.d}
+            fill={p.fill}
+            fillRule="evenodd"
+            mask={`url(#loader-fill-mask-${p.key})`}
+          />
         ))}
       </svg>
     </div>
