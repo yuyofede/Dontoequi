@@ -21,9 +21,11 @@ const CROSSFADE_START_MS = DRAW_MS + 250;
 const CROSSFADE_MS = 700;
 const HOLD_END_MS = 4750;
 const EXIT_START_MS = HOLD_END_MS;
-const LOGO_FADE_MS = 280;
+// La salida es lenta a propósito: el logo se disuelve sobre el navy y el velo
+// tarda casi un segundo en irse, así el desvanecido no se siente cortado.
+const LOGO_FADE_MS = 420;
 const FADE_OUT_START_MS = EXIT_START_MS + LOGO_FADE_MS + 40;
-const FADE_OUT_MS = 550;
+const FADE_OUT_MS = 900;
 const CYCLE_MS = FADE_OUT_START_MS + FADE_OUT_MS;
 // El relleno se abre desde el contorno hacia adentro con una máscara. El
 // interior más profundo del logo queda a ~10,7 unidades del borde, así que un
