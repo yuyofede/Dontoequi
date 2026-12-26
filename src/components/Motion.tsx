@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 export default function Motion() {
   useEffect(() => {
+    document.documentElement.classList.add("js");
     const els = document.querySelectorAll(".reveal");
     const io = new IntersectionObserver(
       (entries) => {

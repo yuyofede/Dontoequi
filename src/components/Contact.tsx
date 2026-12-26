@@ -4,36 +4,71 @@ import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const fieldClass =
-  "w-full border-b border-border bg-transparent py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
+type FormValues = {
+  name: string;
+  phone: string;
+  email: string;
+  service?: string;
+  message?: string;
+};
 
-const labelClass =
-  "block text-[10px] uppercase tracking-[0.24em] text-muted mb-1";
+const fieldClass =
+  "w-full border-b border-field bg-transparent py-2.5 text-base text-foreground transition-colors placeholder:text-muted focus:border-accent-ink";
+
+const labelClass = "mb-1.5 block text-xs font-medium text-muted";
+
+function buildWhatsAppUrl(data: FormValues) {
+  const lines = [
+    "Hola, quiero consultar por un turno.",
+    `Nombre: ${data.name}`,
+    `Teléfono: ${data.phone}`,
+    `Email: ${data.email}`,
+    data.service ? `Servicio: ${data.service}` : "",
+    data.message?.trim() ? `Mensaje: ${data.message.trim()}` : "",
+  ].filter(Boolean);
+  return `https://wa.me/5492622671318?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const values = Object.fromEntries(
+      new FormData(form).entries()
+    ) as FormValues;
     setStatus("loading");
     setMessage("");
+    setFallbackHref(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(values),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.error || "Error al enviar");
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus("error");
+        setMessage(
+          json?.error ||
+            "No pudimos enviar tu consulta. Probá de nuevo en unos minutos."
+        );
+        setFallbackHref(buildWhatsAppUrl(values));
+        return;
+      }
       setStatus("success");
-      setMessage("¡Gracias! Te contactaremos a la brevedad.");
+      setMessage("¡Gracias! Recibimos tu consulta y te escribimos a la brevedad.");
+      setFallbackHref(null);
       form.reset();
-    } catch (err) {
+    } catch {
       setStatus("error");
-      setMessage(err instanceof Error ? err.message : "Ocurrió un error.");
+      setMessage(
+        "No pudimos enviar tu consulta. Revisá tu conexión o probá de nuevo."
+      );
+      setFallbackHref(buildWhatsAppUrl(values));
     }
   }
 
@@ -70,7 +105,13 @@ export default function Contact() {
                   <label className={labelClass} htmlFor="name">
                     Nombre
                   </label>
-                  <input id="name" name="name" required className={fieldClass} />
+                  <input
+                    id="name"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    className={fieldClass}
+                  />
                 </div>
                 <div>
                   <label className={labelClass} htmlFor="phone">
@@ -80,6 +121,8 @@ export default function Contact() {
                     id="phone"
                     name="phone"
                     type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     required
                     className={fieldClass}
                   />
@@ -94,19 +137,20 @@ export default function Contact() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   className={fieldClass}
                 />
               </div>
 
-              <div className="mt-6">
+              <div className="relative mt-6">
                 <label className={labelClass} htmlFor="service">
                   Servicio
                 </label>
                 <select
                   id="service"
                   name="service"
-                  className={`${fieldClass} appearance-none`}
+                  className={`${fieldClass} appearance-none pr-8`}
                 >
                   <option value="">Seleccionar (opcional)</option>
                   <option>Evaluación odontológica</option>
@@ -116,6 +160,20 @@ export default function Contact() {
                   <option>Control preventivo</option>
                   <option>Otro</option>
                 </select>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="pointer-events-none absolute right-1 bottom-3.5 h-4 w-4 text-muted"
+                >
+                  <path
+                    d="M5 7.5 10 12.5 15 7.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
 
               <div className="mt-6">
@@ -133,23 +191,31 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="mt-8 flex w-full items-center justify-between bg-primary px-6 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark disabled:opacity-60"
+                className="mt-8 flex min-h-12 w-full items-center justify-center bg-primary px-6 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === "loading" ? "Enviando..." : "Enviar consulta"}
-                <span aria-hidden="true" className="text-accent-bright">
-                  ↗
-                </span>
+                {status === "loading" ? "Enviando…" : "Enviar consulta"}
               </button>
 
               {message && (
-                <p
-                  role="status"
-                  className={`mt-4 text-sm ${
-                    status === "success" ? "text-primary" : "text-red-700"
-                  }`}
-                >
-                  {message}
-                </p>
+                <div role="status" className="mt-4">
+                  <p
+                    className={`text-sm ${
+                      status === "success" ? "text-primary" : "text-danger"
+                    }`}
+                  >
+                    {message}
+                  </p>
+                  {fallbackHref && (
+                    <a
+                      href={fallbackHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex min-h-11 items-center justify-center border border-primary px-5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                    >
+                      Abrir WhatsApp con mi consulta
+                    </a>
+                  )}
+                </div>
               )}
             </form>
           </div>

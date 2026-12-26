@@ -82,10 +82,9 @@ export default function Services() {
               </p>
               <a
                 href="#contacto"
-                className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-medium text-primary"
+                className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-primary"
               >
-                Consultar disponibilidad
-                <span aria-hidden="true">→</span>
+                <span className="link-underline">Consultar disponibilidad</span>
               </a>
             </div>
           </div>
@@ -107,7 +106,7 @@ export default function Services() {
                           fill
                           quality={90}
                           sizes="(min-width: 640px) 128px, 112px"
-                          className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                          className="object-cover object-center"
                         />
                       </div>
                       <div>
@@ -123,7 +122,7 @@ export default function Services() {
                       </div>
                       <span
                         aria-hidden="true"
-                        className="hidden text-lg text-accent-ink transition-transform duration-300 group-hover:translate-x-1 sm:block"
+                        className="hidden text-lg text-accent-ink motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1 sm:block"
                       >
                         →
                       </span>

@@ -7,9 +7,9 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-accent/60 bg-primary text-white shadow-lg transition-transform duration-300 hover:scale-110"
+      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-accent/60 bg-primary text-white shadow-lg transition-colors duration-300 hover:border-accent-bright"
     >
-      <WhatsAppIcon className="h-7 w-7 text-[#25D366]" />
+      <WhatsAppIcon className="h-7 w-7 text-whatsapp" />
     </a>
   );
 }

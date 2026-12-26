@@ -13,6 +13,10 @@
   --muted: #55635e;
   --card: #fbf7ee;
   --border: #ded6c4;
+  --field: #8d8371;
+  --whatsapp: #25d366;
+  --danger: #b91c1c;
+  --mask-ink: #ffffff;
 }
 
 @theme inline {
@@ -28,12 +32,16 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-field: var(--field);
+  --color-whatsapp: var(--whatsapp);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-newsreader);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   scrollbar-color: var(--primary) var(--background);
@@ -41,8 +49,10 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
+  caret-color: var(--primary);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -55,8 +65,19 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-ink);
+  outline: 2px solid var(--focus-ring, var(--accent-ink));
   outline-offset: 3px;
+}
+
+/* Superficies oscuras: el anillo de foco pasa a dorado claro (6.58:1 en primary, 8.27:1 en primary-dark). */
+.surface-dark {
+  --focus-ring: var(--accent-bright);
+}
+
+a:active,
+button:active,
+summary:active {
+  opacity: 0.82;
 }
 
 .display {
@@ -64,7 +85,8 @@ body {
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.02;
-  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .link-underline {
@@ -81,7 +103,8 @@ body {
   background-size: 100% 1px;
 }
 
-.reveal {
+/* El estado oculto sólo existe cuando el script agregó .js: sin JS todo se ve. */
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition:
@@ -89,7 +112,7 @@ body {
     transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -171,12 +194,17 @@ body {
     scroll-behavior: auto;
   }
   .reveal,
+  .js .reveal,
+  .js .reveal.is-visible,
   .hero-rise,
   .hero-frame {
     animation: none;
     opacity: 1;
     transform: none;
     clip-path: none;
+    transition: none;
+  }
+  .link-underline {
     transition: none;
   }
   .animate-marquee {

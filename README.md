@@ -36,3 +36,13 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # Dontoequi
 # Dontoequi
+
+## Contact form
+
+`POST /api/contact` sends the form through Resend when these env vars are set:
+
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL`
+- `CONTACT_FROM_EMAIL` (defaults to Resend onboarding sender)
+
+Without them the API responds `503` and the form shows a WhatsApp fallback, so it never reports a false success.

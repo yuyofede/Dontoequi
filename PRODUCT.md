@@ -8,36 +8,35 @@ web
 
 ## Users
 
-Primary users are horse owners in Córdoba, Argentina, who need veterinary care for their equines (checkups, vaccinations, deworming, dental treatment, emergencies). Secondary users are owners of dogs and cats seeking routine veterinary services.
+Primary users are horse owners in Córdoba, Argentina, who need veterinary care for their equines (checkups, vaccinations, deworming, dental treatment, emergencies). There are no dog or cat users.
 
 ## Product Purpose
 
-Clínica Veterinaria Hippos is a veterinary clinic offering care for horses, dogs, and cats in Córdoba, Argentina. The website's purpose is to present services, build trust, and capture appointment requests through a contact form and WhatsApp.
+DontoEqui is a marketing site for equine dentistry in the Province of Córdoba, Argentina. The website's purpose is to present the services, build trust, and capture appointment requests through a contact form and WhatsApp.
 
 ## Positioning
 
-Specialized equine veterinary care in a region where it is uncommon, complemented by routine care for small pets. The clinic differentiates through hands-on equine expertise and 24/7 emergency availability.
+Specialized equine dental care in a region where it is uncommon, complemented by routine preventive care. The brand differentiates through hands-on equine expertise and attention in the field.
 
 ## Operating Context
 
-Local clinic serving the Córdoba area. Services include equine checkups, vaccinations, deworming, dental treatments, and emergencies; plus routine care, vaccination, sterilization, basic surgery, and clinical analysis for dogs and cats.
+Local clinic serving the Córdoba area. Services include equine checkups, vaccinations, deworming, dental treatment and emergencies, plus preventive care and treatment of maloclusions and dental floating.
 
 ## Capabilities and Constraints
 
 - Static-first marketing site (Next.js + Tailwind) with a contact form endpoint.
-- Assets available: logo (blue background), four clinic photos (foto1–foto4), WhatsApp contact.
-- No real email delivery configured yet; form submissions are logged server-side.
-- Phone, email, and address shown are placeholders to be replaced with real data.
+- Assets available: logo (blue background), clinic photos (foto1–foto4), WhatsApp contact.
+- Real email delivery needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`; without them the form says the endpoint is not configured and offers continuing by WhatsApp.
 
 ## Brand Commitments
 
-- Name: Clínica Veterinaria Hippos.
+- Name: DontoEqui.
 - Visual identity uses the blue from the logo (#053457) as primary color.
 - Tone: professional, warm, and close to the client.
 
 ## Evidence on Hand
 
-- Logo: public/logo-azul.png
+- Logo: public/logo-azul.png, public/logo-dontoequi.svg
 - Clinic photos: public/foto1.jpg … public/foto4.jpg
 - No testimonials, case studies, or verified metrics yet.
 

@@ -21,13 +21,12 @@ export default function About() {
   return (
     <section
       id="nosotros"
-      className="reveal bg-primary py-24 text-background lg:py-32"
+      className="reveal surface-dark bg-primary py-24 text-background lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         <div className="lg:col-span-6">
           <h2 className="display text-4xl sm:text-5xl">
-            Especialistas en odontología equina en{" "}
-            <span className="text-accent-bright">Córdoba</span>
+            Especialistas en odontología equina en Córdoba
           </h2>
           <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-background/80">
             En DontoEqui nos dedicamos exclusivamente a la salud dental de los
@@ -40,7 +39,7 @@ export default function About() {
           </p>
 
           <div className="mt-8 border-t border-background/20 pt-6">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+            <p className="text-xs font-medium text-accent-bright">
               Trayectoria
             </p>
             <p className="mt-3 max-w-[54ch] text-base leading-relaxed text-background/80">

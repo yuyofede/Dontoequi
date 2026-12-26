@@ -13,7 +13,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-dark text-background">
+    <footer className="surface-dark bg-primary-dark text-background">
       <div className="h-px w-full bg-accent/60" />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -26,18 +26,18 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+          <p className="text-xs font-medium text-accent-bright">
             Consultas y turnos
           </p>
-          <ul className="mt-4 space-y-3 text-sm">
+          <ul className="mt-3 space-y-1 text-sm">
             <li>
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-background transition-colors hover:text-accent-bright"
+                className="inline-flex min-h-11 items-center gap-2 text-background transition-colors hover:text-accent-bright"
               >
-                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-whatsapp" />
                 2622671318
               </a>
             </li>
@@ -47,34 +47,32 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-2">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+          <p className="text-xs font-medium text-accent-bright">
             Seguinos
           </p>
           <a
             href={instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm text-background transition-colors hover:text-accent"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-background transition-colors hover:text-accent-bright"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white">
-              <InstagramIcon className="h-3.5 w-3.5" />
-            </span>
+            <InstagramIcon className="h-4 w-4 shrink-0 text-accent-bright" />
             DontoEqui
           </a>
         </div>
 
         <nav className="lg:col-span-2" aria-label="Navegación del pie">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-accent-bright">
+          <p className="text-xs font-medium text-accent-bright">
             Navegación
           </p>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-2 text-sm">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="link-underline text-background/70 transition-colors hover:text-background"
+                  className="inline-flex min-h-11 items-center text-background/70 transition-colors hover:text-background"
                 >
-                  {link.label}
+                  <span className="link-underline">{link.label}</span>
                 </a>
               </li>
             ))}
@@ -85,8 +83,11 @@ export default function Footer() {
       <div className="border-t border-background/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-background/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 DontoEqui. Córdoba, Argentina.</p>
-          <a href="#inicio" className="link-underline self-start sm:self-auto">
-            Volver arriba ↑
+          <a
+            href="#inicio"
+            className="inline-flex min-h-11 items-center self-start sm:self-auto"
+          >
+            <span className="link-underline">Volver arriba</span>
           </a>
         </div>
       </div>

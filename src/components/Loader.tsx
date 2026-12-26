@@ -293,7 +293,7 @@ export default function Loader() {
                 }}
                 d={p.d}
                 fill="none"
-                stroke="#fff"
+                style={{ stroke: "var(--mask-ink)" }}
                 strokeWidth={0}
                 strokeLinecap="round"
                 strokeLinejoin="round"

@@ -30,14 +30,14 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-logo-navy">
+      <header className="surface-dark sticky top-0 z-40 border-b border-white/10 bg-logo-navy">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <Link href="#inicio" className="flex items-center gap-3">
             <img
-              src="/logo-dontoequi.svg"
+              src="/logo-dontoequi-header.svg"
               alt="DontoEqui — odontología equina en Córdoba"
-              width={1024}
-              height={765}
+              width={557}
+              height={512}
               className="h-16 w-auto"
             />
           </Link>
@@ -47,9 +47,9 @@ export default function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="link-underline text-sm text-white/75 transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-white"
               >
-                {item.label}
+                <span className="link-underline">{item.label}</span>
               </a>
             ))}
           </nav>
@@ -57,19 +57,16 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <a
               href="#contacto"
-              className="hidden items-center gap-2 bg-accent-bright px-5 py-3 text-sm font-medium text-primary transition-colors duration-300 hover:bg-white md:inline-flex"
+              className="hidden min-h-11 items-center justify-center bg-accent-bright px-5 text-sm font-medium text-primary transition-colors duration-300 hover:bg-white md:inline-flex"
             >
               Pedir turno
-              <span aria-hidden="true" className="text-primary">
-                ↗
-              </span>
             </a>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Abrir menú"
               aria-expanded={open}
-              className="flex items-center gap-2.5 border border-accent-bright/70 bg-transparent px-3 h-11 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-bright transition-colors duration-300 hover:border-accent-bright md:hidden"
+              className="flex h-11 items-center gap-2.5 border border-accent-bright/70 bg-transparent px-3 text-xs font-medium text-accent-bright transition-colors duration-300 hover:border-accent-bright md:hidden"
             >
               Menú
               <span className="relative flex w-3.5 flex-col justify-center">
@@ -82,17 +79,17 @@ export default function Header() {
       </header>
 
       <div
-        className={`fixed inset-0 z-50 bg-logo-navy text-background transition-[opacity,visibility] duration-500 md:hidden ${
+        className={`surface-dark fixed inset-0 z-[70] bg-logo-navy text-background motion-safe:transition-[opacity,visibility] duration-500 md:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         aria-hidden={!open}
       >
         <div className="flex h-20 items-center justify-between border-b border-background/15 px-4">
           <img
-            src="/logo-dontoequi.svg"
+            src="/logo-dontoequi-header.svg"
             alt="DontoEqui — odontología equina en Córdoba"
-            width={1024}
-            height={765}
+            width={557}
+            height={512}
             className="h-14 w-auto"
           />
           <button
@@ -112,7 +109,7 @@ export default function Header() {
               href={item.href}
               onClick={() => setOpen(false)}
               style={{ transitionDelay: `${open ? 120 + i * 55 : 0}ms` }}
-              className={`display border-b border-background/12 py-4 text-3xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`display border-b border-background/12 py-4 text-3xl motion-safe:transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
               }`}
             >
@@ -125,15 +122,14 @@ export default function Header() {
           <a
             href="#contacto"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center justify-between bg-accent px-5 py-4 text-sm font-semibold uppercase tracking-[0.18em] text-primary-dark"
+            className="flex min-h-11 w-full items-center justify-center bg-accent-bright px-5 py-4 text-sm font-semibold text-primary transition-colors duration-300 hover:bg-white"
           >
             Pedir turno
-            <span aria-hidden="true">↗</span>
           </a>
           <div className="mt-6 space-y-2 text-sm text-background/70">
             <p>
               <a
-                className="link-underline text-background"
+                className="link-underline inline-flex min-h-11 items-center text-background"
                 href="https://wa.me/5492622671318?text=Hola%2C%20quiero%20consultar%20por%20un%20turno"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -141,7 +137,8 @@ export default function Header() {
                 WhatsApp 2622671318
               </a>
             </p>
-            <p>Atención en campo · Toda la Provincia de Córdoba</p>
+            <p>Atención en campo</p>
+            <p>Toda la Provincia de Córdoba</p>
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@ export default function Hero() {
   return (
     <section id="inicio" className="border-b border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 py-14 md:grid-cols-12 md:gap-16 lg:py-24">
+        <div className="grid items-center gap-10 py-12 md:grid-cols-12 md:gap-12 lg:gap-14 lg:py-16">
           <div className="md:col-span-7">
             <h1
               aria-label="Odontología equina para caballos en Córdoba."
@@ -75,29 +75,22 @@ export default function Hero() {
             </h1>
             <hr className="mt-7 w-16 border-0 border-t border-accent/50" />
             <p className="hero-rise hero-delay-2 mt-6 max-w-[54ch] text-lg leading-relaxed text-muted">
-              Evaluación, flotado de dientes, extracciones y control preventivo
-              con atención en campo en toda la Provincia de Córdoba.
+              Evaluación, flotado, extracciones y control preventivo en toda la
+              Provincia de Córdoba.
             </p>
 
             <div className="hero-rise hero-delay-3 mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
                 href="#contacto"
-                className="group inline-flex items-center justify-center gap-3 bg-primary px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark"
+                className="inline-flex min-h-12 items-center justify-center bg-primary px-7 py-4 text-sm font-medium text-white transition-colors duration-300 hover:bg-primary-dark"
               >
                 Solicitar turno
-                <span
-                  aria-hidden="true"
-                  className="text-accent-bright transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  ↗
-                </span>
               </a>
               <a
                 href="#servicios"
-                className="link-underline inline-flex items-center justify-center gap-2 px-1 py-2 text-sm font-medium text-primary"
+                className="inline-flex min-h-11 items-center justify-center px-1 text-sm font-medium text-primary"
               >
-                Ver servicios
-                <span aria-hidden="true">→</span>
+                <span className="link-underline">Ver servicios</span>
               </a>
             </div>
           </div>
@@ -114,27 +107,26 @@ export default function Hero() {
                 className="object-cover object-center"
               />
             </div>
-            <p className="mt-3 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-muted">
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />
+            <p className="mt-3 text-xs text-muted">
               Evaluación y flotado en campo
             </p>
           </div>
 
           <dl className="hero-rise hero-delay-4 grid gap-5 border-t border-border pt-6 sm:grid-cols-3 md:col-span-7">
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+              <dt className="text-xs font-medium text-accent-ink">
                 Modalidad
               </dt>
               <dd className="mt-2 text-sm text-foreground">Atención en campo</dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+              <dt className="text-xs font-medium text-accent-ink">
                 Cobertura
               </dt>
               <dd className="mt-2 text-sm text-foreground">Toda la Provincia de Córdoba</dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-accent-ink">
+              <dt className="text-xs font-medium text-accent-ink">
                 Turnos
               </dt>
               <dd className="mt-2 text-sm text-foreground">Por WhatsApp</dd>

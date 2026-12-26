@@ -16,10 +16,10 @@ export default function ScrollProgress() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className="fixed top-0 left-0 z-[60] h-[2px] w-full bg-transparent">
+    <div aria-hidden="true" className="fixed top-0 left-0 z-[60] h-[2px] w-full bg-transparent">
       <div
-        className="h-full bg-accent transition-[width] duration-150 ease-out"
-        style={{ width: `${progress}%` }}
+        className="h-full w-full origin-left bg-accent"
+        style={{ transform: `scaleX(${progress / 100})` }}
       />
     </div>
   );
